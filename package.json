@@ -1,9 +1,9 @@
 {
   "private": true,
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3",
-    "daisyui": "^5.7.40"
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "daisyui": "^5.8.3"
   },
   "scripts": {
     "build:css": "bunx @tailwindcss/cli -i src/tailwind.css -o static/css/daisy.min.css --minify"

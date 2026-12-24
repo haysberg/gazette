@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 
 import feedparser
 import httpx
+from pydantic import NaiveDatetime
 from sqlalchemy import Index
 from sqlmodel import Field, Relationship, Session, SQLModel, select
 
@@ -238,9 +239,11 @@ class Feed(SQLModel, table=True):
 	# Failure tracking
 	failure_count: int = Field(default=0)
 	last_error: str | None = Field(default=None)
-	last_success: datetime | None = Field(default=None)
+	# Datetimes are intentionally naive local wall-clock values (see
+	# `_parsed_datetime`); NaiveDatetime keeps SQLModel from enforcing aware UTC.
+	last_success: NaiveDatetime | None = Field(default=None)
 	# Earliest time this feed may be fetched again after a failure
-	next_retry: datetime | None = Field(default=None)
+	next_retry: NaiveDatetime | None = Field(default=None)
 
 	@classmethod
 	async def init_feed(cls, feed_dict: dict):
@@ -525,7 +528,7 @@ class Post(SQLModel, table=True):
 	title: str
 	feed_link: str = Field(foreign_key='feed.link')
 	feed: Feed = Relationship(back_populates='posts')
-	publication_date: datetime
+	publication_date: NaiveDatetime
 	# Plain-text preview and lead image, both optional and untrusted (third-party).
 	excerpt: str | None = Field(default=None)
 	image: str | None = Field(default=None)
